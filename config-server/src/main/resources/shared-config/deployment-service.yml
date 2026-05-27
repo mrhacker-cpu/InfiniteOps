@@ -1,0 +1,44 @@
+server:
+  port: 8083
+
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/infiniteops_deployment
+  flyway:
+    outOfOrder: true
+    baselineOnMigrate: true
+    schemas: public
+
+# Simulation configs
+simulation:
+  failure-rate: ${SIMULATION_FAILURE_RATE:0.3} # 30% default failure rate for demo
+  duration-sec: ${SIMULATION_DURATION_SEC:5}    # 5 seconds per deployment step
+
+# Resilience4j configurations
+resilience4j:
+  circuitbreaker:
+    instances:
+      releaseService:
+        registerHealthIndicator: true
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10000
+        permittedNumberOfCallsInHalfOpenState: 3
+        slidingWindowType: COUNT_BASED
+      auditService:
+        registerHealthIndicator: true
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10000
+        permittedNumberOfCallsInHalfOpenState: 3
+        slidingWindowType: COUNT_BASED
+  retry:
+    instances:
+      releaseService:
+        maxAttempts: 3
+        waitDuration: 2000
+      auditService:
+        maxAttempts: 3
+        waitDuration: 2000

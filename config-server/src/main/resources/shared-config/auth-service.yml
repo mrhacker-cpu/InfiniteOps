@@ -1,0 +1,10 @@
+server:
+  port: 8081
+
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/infiniteops_auth
+  flyway:
+    outOfOrder: true
+    baselineOnMigrate: true
+    schemas: public

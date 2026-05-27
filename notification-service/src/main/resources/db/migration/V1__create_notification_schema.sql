@@ -1,0 +1,8 @@
+CREATE TABLE notifications (
+    id UUID PRIMARY KEY,
+    type VARCHAR(50) NOT NULL,
+    title VARCHAR(150) NOT NULL,
+    message VARCHAR(500) NOT NULL,
+    is_read BOOLEAN NOT NULL DEFAULT FALSE,
+    timestamp TIMESTAMP WITH TIME ZONE NOT NULL
+);
